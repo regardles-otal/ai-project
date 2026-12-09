@@ -1,0 +1,122 @@
+
+> aidevcourse@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspaces/ai-project
+
+ ❯ tests/planner.test.ts (5 tests | 5 failed) 24ms
+   × командний планер хакатону > після створення проєкту він з'являється у списку активних проєктів 13ms
+     → expected false to be true // Object.is equality
+   × командний планер хакатону > порожня назва не створює проєкт 4ms
+     → promise resolved "{ id: '', name: '   ', …(2) }" instead of rejecting
+   × командний планер хакатону > після додавання завдання воно з'являється у списку завдань проєкту 1ms
+     → expected false to be true // Object.is equality
+   × командний планер хакатону > зміна статусу завдання оновлює його статус у списку завдань проєкту 1ms
+     → expected null not to be null
+   × командний планер хакатону > приховування проєкту за скаргою змінює статус скарги та прибирає проєкт з активних 1ms
+     → expected false to be true // Object.is equality
+ ✓ tests/smoke.test.ts (1 test) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/planner.test.ts > командний планер хакатону > після створення проєкту він з'являється у списку активних проєктів
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/planner.test.ts:29:70
+     27|     const projects = await listActiveProjects();
+     28| 
+     29|     expect(projects.some((project) => project.name === projectName)).t…
+       |                                                                      ^
+     30|   });
+     31| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/planner.test.ts > командний планер хакатону > порожня назва не створює проєкт
+AssertionError: promise resolved "{ id: '', name: '   ', …(2) }" instead of rejecting
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Error {[39m
+[32m-   "message": "rejected promise",[39m
+[31m+ {[39m
+[31m+   "deadline": "2027-01-16T12:00:00Z",[39m
+[31m+   "description": "This project should not be created.",[39m
+[31m+   "id": "",[39m
+[31m+   "name": "   ",[39m
+[2m  }[22m
+
+ ❯ tests/planner.test.ts:39:5
+     37|         deadline: "2027-01-16T12:00:00Z",
+     38|       }),
+     39|     ).rejects.toThrow();
+       |     ^
+     40|   });
+     41| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/planner.test.ts > командний планер хакатону > після додавання завдання воно з'являється у списку завдань проєкту
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/planner.test.ts:55:60
+     53|     const tasks = await listTasksByProject(projectId);
+     54| 
+     55|     expect(tasks.some((task) => task.title === taskTitle)).toBe(true);
+       |                                                            ^
+     56|   });
+     57| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/planner.test.ts > командний планер хакатону > зміна статусу завдання оновлює його статус у списку завдань проєкту
+AssertionError: expected null not to be null
+ ❯ tests/planner.test.ts:68:29
+     66|     const updatedTask = await updateTaskStatus(task.id, "done");
+     67| 
+     68|     expect(updatedTask).not.toBeNull();
+       |                             ^
+     69|     expect(updatedTask?.status).toBe("done");
+     70|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/planner.test.ts > командний планер хакатону > приховування проєкту за скаргою змінює статус скарги та прибирає проєкт з активних
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/planner.test.ts:94:7
+     92|         (entry) => entry.id === complaint.id && entry.status === "hidd…
+     93|       ),
+     94|     ).toBe(true);
+       |       ^
+     95|     expect(
+     96|       activeProjects.some((entry) => entry.name === projectName),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 1 passed (6)
+   Start at  17:49:47
+   Duration  596ms (transform 68ms, setup 0ms, collect 88ms, tests 32ms, environment 0ms, prepare 143ms)
+
