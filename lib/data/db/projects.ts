@@ -2,41 +2,94 @@ import type {
   CreateProjectInput,
   Project,
 } from "@/lib/data/projects";
+import { db } from "@/lib/data/db/client";
 
 export type UpdateProjectInput = Partial<
   Pick<Project, "name" | "description" | "deadline">
 >;
 
-// ЗАГЛУШКА: реалізація на кроці 13.
+function mapProject(row: {
+  id: string;
+  title: string;
+  idea_description: string;
+  deadline_at: string;
+  publication_status: "active" | "hidden";
+}): Project {
+  return {
+    id: row.id,
+    name: row.title,
+    description: row.idea_description,
+    deadline: row.deadline_at,
+    status: row.publication_status,
+  };
+}
+
 export async function listActiveProjects(): Promise<Project[]> {
-  return [];
+  const { data, error } = await db()
+    .from("projects")
+    .select("id, title, idea_description, deadline_at, publication_status")
+    .eq("publication_status", "active");
+
+  if (error) throw new Error(error.message);
+  return data.map(mapProject);
 }
 
-// ЗАГЛУШКА: реалізація на кроці 13.
 export async function getProjectById(id: string): Promise<Project | null> {
-  void id;
-  return null;
+  const { data, error } = await db()
+    .from("projects")
+    .select("id, title, idea_description, deadline_at, publication_status")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  return data ? mapProject(data) : null;
 }
 
-// ЗАГЛУШКА: реалізація на кроці 13.
 export async function createProject(
   input: CreateProjectInput,
 ): Promise<Project> {
-  return { ...input, id: "" };
+  const { data, error } = await db()
+    .from("projects")
+    .insert({
+      title: input.name.trim(),
+      idea_description: input.description,
+      deadline_at: input.deadline,
+      publication_status: input.status ?? "active",
+    })
+    .select("id, title, idea_description, deadline_at, publication_status")
+    .single();
+
+  if (error) throw new Error(error.message);
+  return mapProject(data);
 }
 
-// ЗАГЛУШКА: реалізація на кроці 13.
 export async function updateProject(
   projectId: string,
   input: UpdateProjectInput,
 ): Promise<Project | null> {
-  void projectId;
-  void input;
-  return null;
+  const updates: {
+    title?: string;
+    idea_description?: string;
+    deadline_at?: string;
+  } = {};
+  if (input.name !== undefined) updates.title = input.name;
+  if (input.description !== undefined) {
+    updates.idea_description = input.description;
+  }
+  if (input.deadline !== undefined) updates.deadline_at = input.deadline;
+
+  const { data, error } = await db()
+    .from("projects")
+    .update(updates)
+    .eq("id", projectId)
+    .select("id, title, idea_description, deadline_at, publication_status")
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  return data ? mapProject(data) : null;
 }
 
-// ЗАГЛУШКА: реалізація на кроці 13.
 export async function deleteProject(projectId: string): Promise<void> {
-  void projectId;
-  return;
+  const { error } = await db().from("projects").delete().eq("id", projectId);
+  if (error) throw new Error(error.message);
 }

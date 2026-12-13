@@ -1,0 +1,20 @@
+
+> aidevcourse@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspaces/ai-project
+
+ ✓ tests/db-projects.test.ts (5 tests) 2969ms
+   ✓ робота з проєктами в базі даних > створений запис читається назад: створений проєкт читається назад за id  861ms
+   ✓ робота з проєктами в базі даних > видалений запис не знаходиться: видалений проєкт не знаходиться за id  626ms
+   ✓ робота з проєктами в базі даних > оновлення змінює запис: оновлення проєкту змінює його назву та опис  457ms
+   ✓ робота з проєктами в базі даних > зв'язок «багато до багатьох» створюється і читається: доданий учасник команди читається у списку учасників проєкту  896ms
+ ✓ tests/planner.test.ts (5 tests) 6ms
+ ✓ tests/smoke.test.ts (1 test) 3ms
+
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Start at  17:11:36
+   Duration  3.92s (transform 118ms, setup 0ms, collect 220ms, tests 2.98s, environment 0ms, prepare 211ms)
+
