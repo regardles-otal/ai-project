@@ -1,0 +1,11 @@
+Initialising login role...
+Connecting to remote database...
+
+  
+   Local            | Remote           | Time (UTC)            
+  ------------------|------------------|-----------------------
+   `20261213160749` | `20261213160749` | `2026-12-13 16:07:49` 
+   `20261213172214` | `20261213172214` | `2026-12-13 17:22:14` 
+
+A new version of Supabase CLI is available: v3.6.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
