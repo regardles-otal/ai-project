@@ -1,0 +1,116 @@
+
+> aidevcourse@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspaces/ai-project
+
+ ❯ tests/db-projects.test.ts (5 tests | 5 failed) 1099ms
+   × робота з проєктами в базі даних > створений запис читається назад: створений проєкт читається назад за id 9ms
+     → expected null not to be null
+   × робота з проєктами в базі даних > видалений запис не знаходиться: видалений проєкт не знаходиться за id 1ms
+     → expected null not to be null
+   × робота з проєктами в базі даних > обов'язкове поле не приймає порожнє значення: порожня назва проєкту не приймається 8ms
+     → promise resolved "{ name: '   ', …(3) }" instead of rejecting
+   × робота з проєктами в базі даних > оновлення змінює запис: оновлення проєкту змінює його назву та опис 3ms
+     → expected undefined to be 'оновлений-1797181528520' // Object.is equality
+   × робота з проєктами в базі даних > зв'язок «багато до багатьох» створюється і читається: доданий учасник команди читається у списку учасників проєкту 1077ms
+     → expected false to be true // Object.is equality
+ ✓ tests/smoke.test.ts (1 test) 4ms
+ ✓ tests/planner.test.ts (5 tests) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/db-projects.test.ts > робота з проєктами в базі даних > створений запис читається назад: створений проєкт читається назад за id
+AssertionError: expected null not to be null
+ ❯ tests/db-projects.test.ts:27:25
+     25|       const found = await getProjectById(created.id);
+     26| 
+     27|       expect(found).not.toBeNull();
+       |                         ^
+     28|       expect(found?.name).toBe(name);
+     29|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/db-projects.test.ts > робота з проєктами в базі даних > видалений запис не знаходиться: видалений проєкт не знаходиться за id
+AssertionError: expected null not to be null
+ ❯ tests/db-projects.test.ts:38:52
+     36| 
+     37|     try {
+     38|       expect(await getProjectById(created.id)).not.toBeNull();
+       |                                                    ^
+     39| 
+     40|       await deleteProject(created.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/db-projects.test.ts > робота з проєктами в базі даних > обов'язкове поле не приймає порожнє значення: порожня назва проєкту не приймається
+AssertionError: promise resolved "{ name: '   ', …(3) }" instead of rejecting
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Error {[39m
+[32m-   "message": "rejected promise",[39m
+[31m+ {[39m
+[31m+   "deadline": "2027-01-15T12:00:00Z",[39m
+[31m+   "description": "Проєкт для інтеграційного тесту.",[39m
+[31m+   "id": "",[39m
+[31m+   "name": "   ",[39m
+[2m  }[22m
+
+ ❯ tests/db-projects.test.ts:51:5
+     49|     await expect(
+     50|       createProject(projectInput("   ")),
+     51|     ).rejects.toThrow();
+       |     ^
+     52|   });
+     53| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/db-projects.test.ts > робота з проєктами в базі даних > оновлення змінює запис: оновлення проєкту змінює його назву та опис
+AssertionError: expected undefined to be 'оновлений-1797181528520' // Object.is equality
+
+[32m- Expected:[39m 
+"оновлений-1797181528520"
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ tests/db-projects.test.ts:67:27
+     65|       const found = await getProjectById(created.id);
+     66| 
+     67|       expect(found?.name).toBe(updatedName);
+       |                           ^
+     68|       expect(found?.description).toBe(updatedDescription);
+     69|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/db-projects.test.ts > робота з проєктами в базі даних > зв'язок «багато до багатьох» створюється і читається: доданий учасник команди читається у списку учасників проєкту
+AssertionError: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ tests/db-projects.test.ts:98:62
+     96|       const members = await listTeamMembers(project.id);
+     97| 
+     98|       expect(members.some((entry) => entry.email === email)).toBe(true…
+       |                                                              ^
+     99|     } finally {
+    100|       try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  5 failed | 6 passed (11)
+   Start at  17:05:27
+   Duration  2.47s (transform 160ms, setup 0ms, collect 455ms, tests 1.11s, environment 0ms, prepare 248ms)
+
